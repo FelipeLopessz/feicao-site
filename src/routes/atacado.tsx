@@ -27,7 +27,7 @@ export const Route = createFileRoute("/atacado")({
         />
         <p className="max-w-2xl text-base text-muted-foreground">
           Entre em contato para consultar disponibilidade, quantidade mínima e condições do pedido.
-          Retirada em Perdigão.
+          O envio é realizado com frete calculado na sacola.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a

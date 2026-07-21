@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Truck } from "lucide-react";
 import { LogoWordmark } from "@/components/brand/Logo";
 import { storeConfig, whatsappLink } from "@/config/store";
 
@@ -10,9 +10,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <LogoWordmark className="text-cream" />
-            <p className="mt-4 max-w-xs text-sm text-cream/70">
-              Sempre pensando no conforto dos seus pés.
-            </p>
+            <p className="mt-4 max-w-xs text-sm text-cream/70">{storeConfig.slogan}.</p>
           </div>
           <FooterCol title="Produtos">
             <FooterLink to="/infantil">Infantil</FooterLink>
@@ -24,6 +22,7 @@ export function Footer() {
           <FooterCol title="Atendimento">
             <FooterLink to="/atacado">Comprar no atacado</FooterLink>
             <FooterLink to="/produtos">Comprar no varejo</FooterLink>
+            <FooterLink to="/sacola">Sacola e cálculo de frete</FooterLink>
             <li>
               <a
                 href={whatsappLink("Olá, vim pelo site da Feição.")}
@@ -34,12 +33,11 @@ export function Footer() {
                 WhatsApp
               </a>
             </li>
-            <FooterLink to="/contato">Localização</FooterLink>
           </FooterCol>
-          <FooterCol title="Informações">
-            <li className="text-sm text-cream/70">{storeConfig.address.street}</li>
-            <li className="text-sm text-cream/70">
-              {storeConfig.address.neighborhood} — {storeConfig.address.city}
+          <FooterCol title="Envio e contato">
+            <li className="flex items-start gap-2 text-sm leading-relaxed text-cream/70">
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+              Somente envio. O frete é calculado na sacola antes da finalização.
             </li>
             <li className="pt-2 text-sm text-cream/70">
               Contato:{" "}
@@ -58,6 +56,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Feição. Todos os direitos reservados.</p>
           <button
+            type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-2 text-cream transition-colors hover:border-brand hover:text-brand"
           >

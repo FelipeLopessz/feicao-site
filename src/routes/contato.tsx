@@ -1,14 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { MessageCircle, Phone, ShoppingBag, Truck } from "lucide-react";
 import { storeConfig, whatsappLink } from "@/config/store";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "./produtos";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato e Localização | Feição" },
-      { name: "description", content: "Fale com a Feição e encontre nossa loja em Perdigão." },
-      { property: "og:title", content: "Contato e Localização | Feição" },
+      { title: "Contato | Feição" },
+      { name: "description", content: "Fale com a Feição pelo WhatsApp." },
+      { property: "og:title", content: "Contato | Feição" },
       { property: "og:url", content: "/contato" },
     ],
     links: [{ rel: "canonical", href: "/contato" }],
@@ -21,38 +21,16 @@ export const Route = createFileRoute("/contato")({
         subtitle="Precisa consultar modelos, numerações, atacado ou disponibilidade? Converse com a nossa equipe."
       />
 
-      <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-        <div className="space-y-6 rounded-lg border border-ink/10 bg-cream p-6 md:p-8">
-          <h2 className="font-display text-xl font-bold uppercase tracking-widest">
-            Encontre a Feição
-          </h2>
-          <div className="flex items-start gap-3">
-            <MapPin className="mt-1 h-5 w-5 shrink-0 text-brand" />
-            <div className="text-sm">
-              <p className="font-semibold text-ink">{storeConfig.address.street}</p>
-              <p className="text-muted-foreground">{storeConfig.address.neighborhood}</p>
-              <p className="text-muted-foreground">{storeConfig.address.city}</p>
-            </div>
-          </div>
-          <a
-            href={storeConfig.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-11 items-center rounded-md border border-ink/20 px-5 text-sm font-semibold uppercase tracking-widest text-ink hover:border-ink"
-          >
-            Ver no Google Maps
-          </a>
-          <p className="text-xs text-muted-foreground">
-            Entre em contato antes de visitar para confirmar o atendimento.
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-xl bg-ink p-6 text-cream shadow-lg md:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
+            Atendimento
           </p>
-        </div>
-
-        <div className="space-y-6 rounded-lg bg-ink p-6 text-cream md:p-8">
-          <h2 className="font-display text-xl font-bold uppercase tracking-widest">Atendimento</h2>
-          <div className="flex items-start gap-3">
+          <h2 className="mt-2 font-display text-2xl font-black">WhatsApp da Feição</h2>
+          <div className="mt-6 flex items-start gap-3">
             <Phone className="mt-1 h-5 w-5 shrink-0 text-brand" />
-            <div className="text-sm">
-              <p className="text-cream/70">Telefone / WhatsApp</p>
+            <div>
+              <p className="text-sm text-cream/65">Telefone / WhatsApp</p>
               <p className="text-lg font-semibold">{storeConfig.phoneDisplay}</p>
             </div>
           </div>
@@ -60,11 +38,32 @@ export const Route = createFileRoute("/contato")({
             href={whatsappLink("Olá, vim pelo site da Feição.")}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-md bg-whatsapp px-6 text-sm font-semibold uppercase tracking-widest text-cream"
+            className="mt-7 inline-flex h-12 items-center gap-2 rounded-md bg-whatsapp px-6 text-sm font-semibold uppercase tracking-widest text-white"
           >
             <MessageCircle className="h-4 w-4" />
             Conversar no WhatsApp
           </a>
+        </div>
+
+        <div className="rounded-xl border border-ink/10 bg-white p-6 shadow-sm md:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
+            Entrega
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-black text-ink">Somente envio</h2>
+          <div className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+            <Truck className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+            <p>
+              Adicione os produtos à sacola, informe o CEP de destino e escolha uma opção de frete
+              antes de finalizar o pedido.
+            </p>
+          </div>
+          <Link
+            to="/produtos"
+            className="mt-7 inline-flex h-12 items-center gap-2 rounded-md border border-ink/20 px-6 text-sm font-semibold uppercase tracking-widest text-ink transition hover:border-ink"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            Ver produtos
+          </Link>
         </div>
       </div>
     </div>

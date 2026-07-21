@@ -76,15 +76,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Feição Calçados | Atacado e Varejo em Perdigão" },
+      { title: "Feição Calçados | Atacado e Varejo" },
       {
         name: "description",
         content:
-          "Conheça os calçados Feição. Tênis infantis, chuteiras de salão e modelos casuais com preços para atacado e varejo em Perdigão.",
+          "Conheça os calçados Feição. Tênis infantis, chuteiras de salão e modelos casuais com preços para atacado e varejo e entrega com frete calculado.",
       },
       { name: "author", content: "Feição" },
       { property: "og:site_name", content: "Feição" },
-      { property: "og:title", content: "Feição Calçados | Atacado e Varejo em Perdigão" },
+      { property: "og:title", content: "Feição Calçados | Atacado e Varejo" },
       {
         property: "og:description",
         content:

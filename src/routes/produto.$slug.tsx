@@ -1,9 +1,8 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { Minus, Plus, ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { findProduct, formatBRL, products } from "@/data/products";
 import { useCart } from "@/lib/cart";
-import { whatsappLink } from "@/config/store";
 import type { PurchaseType } from "@/types";
 
 export const Route = createFileRoute("/produto/$slug")({
@@ -76,6 +75,7 @@ function ProductPage() {
   const [color, setColor] = useState<string | undefined>(product.variants?.[0]?.name);
   const [feedback, setFeedback] = useState<string | null>(null);
   const { add, open } = useCart();
+  const navigate = useNavigate();
 
   const unitPrice = purchaseType === "atacado" ? product.priceWholesale : product.priceRetail;
   const total = unitPrice * qty;
@@ -109,7 +109,25 @@ function ProductPage() {
     open();
   }
 
-  const whatsappMsg = `Olá, tenho interesse no produto "${product.name}" pelo site da Feição. Numeração: ${size ?? "—"}, tipo: ${purchaseType === "atacado" ? "Atacado" : "Varejo"}${color ? `, cor: ${color}` : ""}, quantidade: ${qty}.`;
+  function handleBuyAndCalculateShipping() {
+    if (size == null) {
+      setFeedback("Selecione uma numeração para continuar.");
+      return;
+    }
+    add({
+      productId: product.id,
+      name: product.name,
+      slug: product.slug,
+      image: current.src,
+      size,
+      color,
+      purchaseType,
+      quantity: qty,
+      unitPrice,
+    });
+    setFeedback("Adicionado à sacola. Agora calcule o frete.");
+    void navigate({ to: "/sacola" });
+  }
 
   return (
     <div className="container-page py-8 md:py-12">
@@ -320,14 +338,13 @@ function ProductPage() {
             >
               Adicionar à sacola
             </button>
-            <a
-              href={whatsappLink(whatsappMsg)}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-md bg-whatsapp font-semibold text-cream"
+            <button
+              type="button"
+              onClick={handleBuyAndCalculateShipping}
+              className="inline-flex h-12 items-center justify-center rounded-md bg-brand font-semibold text-brand-foreground transition hover:brightness-95"
             >
-              Pedir pelo WhatsApp
-            </a>
+              Comprar e calcular frete
+            </button>
           </div>
 
           {/* Description & features */}

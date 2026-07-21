@@ -1,6 +1,7 @@
 import type { Product } from "@/types";
 
 import kidsFeatures from "@/assets/kids-red-features.jpeg";
+import kidsAngle from "@/assets/kids-red-angle.jpeg";
 import kidsPair from "@/assets/kids-red-pair.jpeg";
 import kidsSide from "@/assets/kids-red-side.jpeg";
 import chuteiraPink from "@/assets/chuteira-pink.jpeg";
@@ -9,6 +10,9 @@ import chuteiraYellowCourt from "@/assets/chuteira-yellow-court.jpeg";
 import chuteiraWhiteCourt from "@/assets/chuteira-white-court.jpeg";
 import casualFront from "@/assets/casual-front.jpeg";
 import casualTop from "@/assets/casual-top.jpeg";
+import casualAngle from "@/assets/casual-angle.jpeg";
+import casualSide from "@/assets/casual-side.jpeg";
+import casualRearDetail from "@/assets/casual-rear-detail.jpeg";
 
 export const products: Product[] = [
   {
@@ -32,6 +36,7 @@ export const products: Product[] = [
     priceWholesale: 30,
     images: [
       { src: kidsSide, alt: "Tênis infantil preto com solado vermelho, vista lateral" },
+      { src: kidsAngle, alt: "Tênis infantil preto com solado vermelho, vista em ângulo" },
       { src: kidsPair, alt: "Par do tênis infantil preto mostrando a sola vermelha" },
       {
         src: kidsFeatures,
@@ -116,8 +121,11 @@ export const products: Product[] = [
     priceRetail: 35,
     priceWholesale: 25,
     images: [
+      { src: casualAngle, alt: "Tênis casual todo preto, vista em ângulo" },
+      { src: casualSide, alt: "Tênis casual todo preto, vista lateral" },
       { src: casualFront, alt: "Tênis casual todo preto, vista frontal" },
       { src: casualTop, alt: "Tênis casual todo preto, vista superior" },
+      { src: casualRearDetail, alt: "Detalhe traseiro do tênis casual todo preto" },
     ],
     badges: ["Adulto"],
     keywords: ["preto", "casual", "adulto", "sem cadarço", "respirável", "leve"],

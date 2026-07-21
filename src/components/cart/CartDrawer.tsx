@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Minus, Plus, Trash2, Truck, X } from "lucide-react";
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart";
 import { formatBRL } from "@/data/products";
-import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 export function CartDrawer() {
   const { items, isOpen, close, remove, updateQuantity, totalItems, totalPrice } = useCart();
@@ -19,10 +18,16 @@ export function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-ink/50 animate-fade-in" onClick={close} />
+      <button
+        type="button"
+        aria-label="Fechar sacola"
+        className="absolute inset-0 h-full w-full bg-ink/55 animate-fade-in"
+        onClick={close}
+      />
       <aside
         className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream shadow-2xl animate-fade-in"
         role="dialog"
+        aria-modal="true"
         aria-label="Sacola de pedido"
       >
         <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
@@ -30,6 +35,7 @@ export function CartDrawer() {
             Sua sacola <span className="text-brand">({totalItems})</span>
           </h2>
           <button
+            type="button"
             aria-label="Fechar sacola"
             onClick={close}
             className="inline-flex h-11 w-11 items-center justify-center"
@@ -57,7 +63,7 @@ export function CartDrawer() {
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="h-24 w-24 shrink-0 rounded-md object-cover"
+                    className="h-24 w-24 shrink-0 rounded-md bg-white object-cover"
                   />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
@@ -76,17 +82,19 @@ export function CartDrawer() {
                         </p>
                       </div>
                       <button
-                        aria-label="Remover"
+                        type="button"
+                        aria-label="Remover item"
                         onClick={() => remove(item.id)}
-                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-muted-foreground hover:text-destructive"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="mt-auto flex items-center justify-between pt-3">
-                      <div className="inline-flex items-center rounded-md border border-ink/20">
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+                      <div className="inline-flex items-center rounded-md border border-ink/15">
                         <button
-                          aria-label="Diminuir quantidade"
+                          type="button"
+                          aria-label="Diminuir"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="inline-flex h-9 w-9 items-center justify-center"
                         >
@@ -96,14 +104,15 @@ export function CartDrawer() {
                           {item.quantity}
                         </span>
                         <button
-                          aria-label="Aumentar quantidade"
+                          type="button"
+                          aria-label="Aumentar"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="inline-flex h-9 w-9 items-center justify-center"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <span className="text-sm font-semibold text-ink">
+                      <span className="text-sm font-bold text-ink">
                         {formatBRL(item.unitPrice * item.quantity)}
                       </span>
                     </div>
@@ -115,35 +124,24 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-ink/10 bg-cream px-5 py-5">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm uppercase tracking-widest text-muted-foreground">
-                Total estimado
-              </span>
-              <span className="font-display text-2xl font-black text-ink">
+          <div className="border-t border-ink/10 bg-white px-5 py-5">
+            <div className="flex items-end justify-between gap-4">
+              <span className="text-sm text-muted-foreground">Produtos</span>
+              <span className="font-display text-xl font-black text-ink">
                 {formatBRL(totalPrice)}
               </span>
             </div>
-            <p className="mb-4 text-xs text-muted-foreground">
-              Disponibilidade e condições de pagamento serão confirmadas pelo WhatsApp.
-            </p>
-            <div className="flex flex-col gap-2">
-              <a
-                href={orderWhatsAppUrl(items)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-12 items-center justify-center rounded-md bg-whatsapp font-semibold text-cream transition-transform hover:scale-[1.01]"
-              >
-                Finalizar pelo WhatsApp
-              </a>
-              <Link
-                to="/sacola"
-                onClick={close}
-                className="inline-flex h-11 items-center justify-center rounded-md border border-ink/20 text-sm font-semibold text-ink hover:border-ink"
-              >
-                Ver sacola completa
-              </Link>
+            <div className="mt-3 flex items-start gap-2 rounded-md bg-brand/8 px-3 py-2.5 text-xs leading-relaxed text-ink/70">
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />O frete será calculado na
+              próxima etapa. É necessário escolher uma opção antes de finalizar.
             </div>
+            <Link
+              to="/sacola"
+              onClick={close}
+              className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-md bg-ink text-sm font-semibold uppercase tracking-widest text-cream transition hover:bg-brand"
+            >
+              Revisar e calcular frete
+            </Link>
           </div>
         )}
       </aside>

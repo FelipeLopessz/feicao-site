@@ -42,3 +42,29 @@ export interface CartItem {
   quantity: number;
   unitPrice: number;
 }
+
+export interface ShippingAddress {
+  postalCode: string;
+  street: string;
+  neighborhood: string;
+  city: string;
+  state: string;
+  number: string;
+  complement: string;
+}
+
+export interface ShippingOption {
+  id: string;
+  name: string;
+  company: string;
+  price: number;
+  deliveryTime: number;
+  logo?: string;
+}
+
+export interface ShippingSelection {
+  address: ShippingAddress;
+  option: ShippingOption;
+  quotedAt: string;
+  cartSignature: string;
+}
